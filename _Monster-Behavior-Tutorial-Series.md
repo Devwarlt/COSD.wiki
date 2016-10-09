@@ -1,0 +1,1 @@
+This repository is for conducting tutorials related to behaviors of monsters.
