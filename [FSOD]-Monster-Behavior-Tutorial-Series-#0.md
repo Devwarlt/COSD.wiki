@@ -1,0 +1,2 @@
+# Which are the basic requirements to start programming my custom monster behaviors?
+You need to have installed on your computer Microsoft Visual Studio Community software. This program is the most advisable to make edits or compilations of your modified files
