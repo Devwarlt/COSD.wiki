@@ -25,3 +25,15 @@
 [![](http://static.drips.pw/rotmg/wiki/Wiki%20Misc/helm.png)](#)
 [![](http://static.drips.pw/rotmg/wiki/Wiki%20Misc/shield.png)](#)
 [![](http://static.drips.pw/rotmg/wiki/Wiki%20Misc/seal.png)](#)
+
+***
+
+### Armors
+[![](http://static.drips.pw/rotmg/wiki/Wiki%20Misc/leather.png)](#)
+[![](http://static.drips.pw/rotmg/wiki/Wiki%20Misc/robe.png)](#)
+[![](http://static.drips.pw/rotmg/wiki/Wiki%20Misc/heavy.png)](#)
+
+***
+
+### Rings
+[![](http://static.drips.pw/rotmg/wiki/Wiki%20Misc/ring.png)](#)
