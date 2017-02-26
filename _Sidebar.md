@@ -1,4 +1,4 @@
-/*## Equipments
+//## Equipments
 
 ### Weapons
 [![](http://static.drips.pw/rotmg/wiki/Wiki%20Misc/dagger.png)](#)
