@@ -183,7 +183,192 @@
 >         ...
 
 # Setting up the client to read specific variables according to the user rank sent by server.
-### 1) continue...
+### 1) Open your `Intellij IDEA Ultimate` then at tree structure on left corner of your window (if project tree is not opened use hotkey `ALT+1`), open this file "_rotmg-deca-27.7 > src > kabam > rotmg > chat > view > ChatListItemFactory.as_";
+### 2) At "_ChatListItemFactory.as_" go to line 148 and it will look like this:
+>         ...
+
+>         private function processName():String
+>         {
+
+>             var _local1:String = ((((this.message.isWhisper) && (!(this.message.isToMe))))
+>                     ? this.message.recipient
+>                     : this.message.name);
+>             if ((((_local1.charAt(0) == "#")) || ((_local1.charAt(0) == "@"))))
+>             {
+
+>                 _local1 = _local1.substr(1);
+
+>             }
+
+>             return ((("<" + _local1) + ">"));
+
+>         }
+
+>        ...
+
+### 3) Change function `processName` to this one:
+>         ...
+
+>         private function processName():String
+>         {
+
+>             var _local1:String = ((((this.message.isWhisper) && (!(this.message.isToMe))))
+>                     ? this.message.recipient
+>                     : this.message.name);
+>             if ((((_local1.charAt(0) == "#")) || ((_local1.charAt(0) == "@")) || ((_local1.charAt(0) == "%"))))
+>             {
+
+>                 _local1 = _local1.substr(1);
+
+>             }
+
+>             return ((("<" + _local1) + ">"));
+
+>         }
+
+>        ...
+
+### 4) Navigate again into "_ChatListItemFactory.as_" file and find this string "_private function getNameColor():uint_" then you will get something like this:
+>         ...
+
+>         private function getNameColor():uint
+>         {
+>             if (this.message.name.charAt(0) == "#")
+>             {
+>                 return (0xFFA800);
+>             }
+>             if (this.message.name.charAt(0) == "@")
+>             {
+>                 return (0xFFFF00);
+>             }
+>             if (this.message.recipient == GUILD)
+>             {
+>                 return (10944349);
+>             }
+>             if (this.message.recipient != "")
+>             {
+>                 return (61695);
+>             }
+>             return (0xFF00);
+>         }
+
+>         ...
+
+### 5) Change function `getNameColor` to this one:
+>         ...
+
+>         private function getNameColor():uint
+>         {
+>             var _HEXCOLOR = 0xFF6347;
+>             if (this.message.name.charAt(0) == "%")
+>             {
+>                 return (_HEXCOLOR);
+>             }
+>             if (this.message.name.charAt(0) == "#")
+>             {
+>                 return (0xFFA800);
+>             }
+>             if (this.message.name.charAt(0) == "@")
+>             {
+>                 return (0xFFFF00);
+>             }
+>             if (this.message.recipient == GUILD)
+>             {
+>                 return (10944349);
+>             }
+>             if (this.message.recipient != "")
+>             {
+>                 return (61695);
+>             }
+>             return (0xFF00);
+>         }
+
+>         ...
+
+### 6) At variable `_HEXCOLOR` you can change it to whatever HEX color type, e.g. _Tomato_ color use type _0xFF6347_. For more colors check this useful link [**here**](http://www.flextool.com.br/tabela_cores.html). Function `getNameColor` only change color of name at chat, but if you want to change color of text follow this step, bellow function `getNameColor` will be function called `getTextColor` and it will look like this:
+>         ...
+
+>         private function getTextColor():uint
+>         {
+>             var _local1:String = this.message.name;
+>             if (_local1 == SERVER)
+>             {
+>                 return (0xFFFF00);
+>             }
+>             if (_local1 == CLIENT)
+>             {
+>                 return (0xFF);
+>             }
+>             if (_local1 == HELP)
+>             {
+>                 return (16734981);
+>             }
+>             if (_local1 == ERROR)
+>             {
+>                 return (0xFF0000);
+>             }
+>             if (_local1.charAt(0) == "@")
+>             {
+>                 return (0xFFFF00);
+>             }
+>             if (this.message.recipient == GUILD)
+>             {
+>                 return (10944349);
+>             }
+>             if (this.message.recipient != "")
+>             {
+>                 return (61695);
+>             }
+>             return (0xFFFFFF);
+>         }
+
+>         ...
+
+### 7) Change function `getTextColor` to this one:
+>         ...
+
+>         private function getTextColor():uint
+>         {
+>             var _local1:String = this.message.name;
+>             var _HEXCOLOR = 0xFF6347;
+>             if (_local1.charAt(0) == "%")
+>             {
+>                 return (_HEXCOLOR);
+>             }
+>             if (_local1 == SERVER)
+>             {
+>                 return (0xFFFF00);
+>             }
+>             if (_local1 == CLIENT)
+>             {
+>                 return (0xFF);
+>             }
+>             if (_local1 == HELP)
+>             {
+>                 return (16734981);
+>             }
+>             if (_local1 == ERROR)
+>             {
+>                 return (0xFF0000);
+>             }
+>             if (_local1.charAt(0) == "@")
+>             {
+>                 return (0xFFFF00);
+>             }
+>             if (this.message.recipient == GUILD)
+>             {
+>                 return (10944349);
+>             }
+>             if (this.message.recipient != "")
+>             {
+>                 return (61695);
+>             }
+>             return (0xFFFFFF);
+>         }
+
+>         ...
+
+### 8) At variable `_HEXCOLOR` you can change it to whatever HEX color type, e.g. _Tomato_ color use type _0xFF6347_. For more colors check this useful link [**here**](http://www.flextool.com.br/tabela_cores.html).
 
 
 **Credits:**
