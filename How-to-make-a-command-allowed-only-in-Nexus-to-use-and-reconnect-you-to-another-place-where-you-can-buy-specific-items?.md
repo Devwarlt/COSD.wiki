@@ -187,6 +187,40 @@
 
 >         ...
 
+### 19) Navigate on your server solution and go to "_wServer > realm > commands> WorldCommand.cs_";
+### 20) At "_WorldCommand.cs_" bellow scope of static class add this internal function:
+> using wServer.realm.worlds;
+
+> namespace wServer.realm.commands
+> {
+
+>     internal class AnotherPlaceCommand : Command
+>     {
+
+>         public AnotherPlaceCommand() : base("anotherplace") { }
+>         protected override bool Process(Player player, RealmTime time, string[] args)
+>         {
+>             if ((player.Owner.Name == "Nexus") || (player.Owner is Nexus))
+>             {
+>                 player.Client.Reconnect(new ReconnectPacket
+>                 {
+>                     Host = "",
+>                     Port = Program.Settings.GetValue<int>("port"),
+>                     GameId = World.ANOTHER_PLACE,
+>                     Name = "Another Place",
+>                     Key = Empty<byte>.Array,
+>                 });
+>                 return true;
+>             } else
+>             {
+
+>                 player.SendHelp("You are not in Nexus to use this command.");
+>                 return true;
+>             }
+>         }
+>     }
+
+>     ...
 
 **Credits:**
 - _@Devwarlt_ ([GitHub](https://github.com/Devwarlt)) for tutorial;
